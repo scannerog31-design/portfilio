@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Charles Alfa Mlahagwa Portfolio</title>
+
+<!-- Bootstrap 5 CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --primary-color: #28a745; /* Green accent */
+  --dark-bg: #1e1e2f;
+  --light-bg: #9ea29b;
+  --dark-text: #d2cbcbd0;
+  --light-text: #1e1e2f;
+}
+
+body{
+  font-family:'Montserrat', sans-serif;
+  margin:0;
+  transition:0.4s;
+  background: var(--dark-bg);
+  color: var(--dark-text);
+}
+
+/* Light mode */
+body.light-mode{
+  background: var(--light-bg);
+  color: var(--light-text);
+}
+
+/* Navbar */
+.navbar{
+  background: var(--primary-color) !important;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+.navbar-nav .nav-link{
+  color:white !important;
+  font-weight:600;
+  margin:0 12px;
+  transition:0.3s;
+}
+.navbar-nav .nav-link:hover{
+  color:#ffc107 !important;
+}
+
+/* Sections */
+section{
+  display:none;
+  padding:50px 25px;
+  max-width:900px;
+  margin:25px auto;
+  background: rgba(255,255,255,0.08);
+  border-radius:15px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.4);
+  backdrop-filter: blur(8px);
+  transition:0.4s;
+}
+
+body.light-mode section{
+  background: rgba(200,255,200,0.1);
+}
+
+section.active{
+  display:block;
+  animation:fadeIn 0.8s ease-in-out;
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform: translateY(15px);}
+  to{opacity:1; transform: translateY(0);}
+}
+
+/* Profile Image */
+.profile-img{
+  width:180px;
+  height:180px;
+  object-fit:cover;
+  border-radius:50%;
+  border:4px solid var(--primary-color);
+  display:block;
+  margin:20px auto;
+  transition:0.4s;
+}
+.profile-img:hover{
+  transform: scale(1.05);
+  box-shadow:0 0 20px var(--primary-color);
+}
+
+/* Headings */
+h1,h2{
+  text-align:center;
+  color:var(--primary-color);
+  margin-bottom:20px;
+ // text-shadow:1px 1px 5px rgba(0,0,0,0.5);//
+}
+
+/* Home Section */
+#home h1{
+  font-size:2.5rem;
+  font-weight:700;
+  color:#00c896; /* soft bright green, readable */
+}
+#home p{
+  text-align:center;
+  font-size:1.15rem;
+  line-height:1.6;
+  color:#e0e0e0; /* readable soft light text */
+}
+body.light-mode #home p{
+  color:#2c2c2c;
+}
+
+/* Skills List */
+ul.skills-list{
+  list-style:none;
+  padding:0;
+}
+ul.skills-list li{
+  background:#28a745; /* green */
+  color:black;
+  font-weight:bold;
+  text-align:center;
+  padding:12px;
+  margin:10px 0;
+  border-radius:12px;
+  transition:0.3s;
+}
+ul.skills-list li:hover{
+  background:#218838;
+  transform:scale(1.05);
+  box-shadow:0 4px 15px rgba(0,0,0,0.4);
+}
+
+/* Contact Section */
+#contact p{
+  font-size:1.1rem;
+  margin:8px 0;
+}
+#contact p strong{
+  color:var(--primary-color);
+}
+
+/* Footer */
+footer{
+  text-align:center;
+  padding:18px;
+  background: var(--primary-color);
+  color:white;
+  font-weight:600;
+  margin-top:25px;
+  box-shadow: 0 -4px 10px rgba(0,0,0,0.4);
+}
+
+/* Dark/Light toggle button */
+#modeToggle{
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  padding:8px 15px;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+  background:#ffc107;
+  font-weight:bold;
+  z-index:1000;
+}
+
+/* Responsive */
+@media(max-width:576px){
+  section{padding:40px 15px;}
+  #home h1{font-size:2rem;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Mode Toggle -->
+<button id="modeToggle" onclick="toggleMode()">Light/Dark</button>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <div class="container justify-content-center">
+    <ul class="navbar-nav">
+      <li class="nav-item"><a class="nav-link" href="#" onclick="showSection('home')">Home</a></li>
+      <li class="nav-item"><a class="nav-link" href="#" onclick="showSection('about')">About</a></li>
+      <li class="nav-item"><a class="nav-link" href="#" onclick="showSection('skills')">Skills</a></li>
+      <li class="nav-item"><a class="nav-link" href="#" onclick="showSection('contact')">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Home Section -->
+<section id="home" class="active" style="position:relative;">
+  <div style="position:absolute; inset:0; background: rgba(0,0,0,0.25); border-radius:15px;"></div>
+  <div style="position:relative; z-index:1;">
+    <h1><STRong>WELCOME TO  GET REAL EXPERIENCE</STRong> 🔥</h1>
+    <p>Hi, I am <strong>Charles Alfa Mlahagwa</strong>, building software & mastering cybersecurity.</p>
+    <p>💻 Build Smart | 🔐 Stay Secure | 🚀 Code Always</p>
+  </div>
+</section>
+
+<!-- About Section -->
+<section id="about">
+  <h2>About Me</h2>
+  <img src="scanner3.jpeg.jpeg" class="profile-img" alt="My Photo">
+  <p>
+    My name is <strong>Charles Alfa Mlahagwa</strong>. I am student of KIUT  corse DCS  and  i am member of Digital Club Passionate about software development, cybersecurity, and digital innovation.  
+    Creating secure systems & pushing tech forward.
+  </p>
+</section>
+
+<!-- Skills Section -->
+<section id="skills">
+  <h2>My Skills</h2>
+  <ul class="skills-list">
+    <li>Web Design</li>
+    <li>Software  development</li>
+    <li>Microsoft Office</li>
+  </ul>
+</section>
+
+<!-- Contact Section -->
+<section id="contact">
+  <h2>Contact Me</h2>
+  <p><strong>📞 Phone:</strong> 0621728080</p>
+  <p><strong>📧 Email:</strong> scannerog31@gmail.com</p>
+  <p>Reach out for collaboration or learning opportunities.</p>
+</section>
+
+<!-- Footer -->
+<footer>
+  © 2026 Charles Alfa Mlahagwa | Scanner OG Portfolio
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+function showSection(id){
+  let sections=document.querySelectorAll("section");
+  sections.forEach(sec=>sec.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+// Dark/Light Mode toggle
+function toggleMode(){
+  document.body.classList.toggle("light-mode");
+}
+</script>
+
+</body>
+</html>
